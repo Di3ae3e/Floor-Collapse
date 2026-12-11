@@ -16,17 +16,33 @@ public class RelayConnection : NetworkBehaviour
 
     private void Start()
     {
-       _ = Initialization();
+        _ = Initialization();
     }
     public async Task Initialization()
     {
-        if (UnityServices.Instance.State == ServicesInitializationState.Uninitialized)
-            await UnityServices.InitializeAsync();
+        try
+        {
+            if (UnityServices.Instance.State == ServicesInitializationState.Uninitialized)
+                await UnityServices.InitializeAsync();
+        }
+        catch(ServicesInitializationException initExc)
+        {
+            Debug.Log(initExc);
+            return;
+        }
     }
     public async Task HostStart()
     {
-        if (AuthenticationService.Instance.IsSignedIn == false)
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        try
+        {
+            if (AuthenticationService.Instance.IsSignedIn == false)
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+        catch (AuthenticationException authExc)
+        {
+            Debug.Log(authExc);
+            return;
+        }
 
         var allocation = await RelayService.Instance.CreateAllocationAsync(maxPlayer);
 
@@ -40,8 +56,16 @@ public class RelayConnection : NetworkBehaviour
     }
     public async Task ClientStart(string joinCode)
     {
-        if (AuthenticationService.Instance.IsSignedIn == false)
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        try
+        {
+            if (AuthenticationService.Instance.IsSignedIn == false)
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+        catch (AuthenticationException authExc)
+        {
+            Debug.Log(authExc);
+            return;
+        }
 
         var allocation = await RelayService.Instance.JoinAllocationAsync(joinCode);
 
@@ -50,4 +74,6 @@ public class RelayConnection : NetworkBehaviour
 
         NetworkManager.Singleton.StartClient();
     }
+
+    //to do disconnect 
 }
