@@ -7,8 +7,6 @@ The game uses Netcode For GameObjects (NGO) for multiplayer functionality, as we
 
 ##
 Possible areas for development:
--Matchmaking
--Lobby
--Recording and saving statistics
-
-Translated with DeepL.com (free version)
+- Matchmaking
+- Lobby
+- Recording and saving statistics
