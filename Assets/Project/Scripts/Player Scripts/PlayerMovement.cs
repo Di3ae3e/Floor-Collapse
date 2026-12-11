@@ -6,6 +6,14 @@ public class PlayerMovement : MonoBehaviour
     CharacterController controller;
     public Transform groundCheck;
     public LayerMask groundLayer;
+    public Animator animator;
+    public enum CurrentState
+    {
+        idle,
+        run,
+        jump
+    }
+    private CurrentState currentState;
 
     Vector3 move;
     Vector3 input;//stores player input
@@ -68,6 +76,18 @@ public class PlayerMovement : MonoBehaviour
         if (jumpInput.action.WasPressedThisFrame() && isGrounded)
         {
             PlayerJump();
+            animator.SetTrigger("jump");
+        }
+
+        if (input == Vector3.zero && currentState != CurrentState.idle)
+        {
+            animator.SetTrigger("idle");
+            currentState = CurrentState.idle;
+        }
+        else if (input != Vector3.zero && currentState != CurrentState.run)
+        {
+            animator.SetTrigger("run");
+            currentState = CurrentState.run;
         }
     }
 

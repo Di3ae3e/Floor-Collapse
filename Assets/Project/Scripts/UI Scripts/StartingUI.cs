@@ -16,6 +16,7 @@ public class StartingUI : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button hostButton;
     [SerializeField] private Button clientButton;
+    [SerializeField] private Button disconnectButton;
 
     [Header("Text related")]
     [SerializeField] private TMP_InputField codeInputField;
@@ -41,12 +42,17 @@ public class StartingUI : MonoBehaviour
     {
         hostButton.onClick.AddListener(OnHostButtonClick);
         clientButton.onClick.AddListener(OnClientButtonClick);
+        disconnectButton.onClick.AddListener(OnDisconnectButtonClick);
 
         if (connection == null)
             connection = GameObject.FindAnyObjectByType<RelayConnection>();
     }
     private void OnHostButtonClick() => _ = HostButton();
     private void OnClientButtonClick() => _ = ClientButton();
+    private void OnDisconnectButtonClick()
+    {
+        connection.DisconnectClient();
+    }
     private void DisplayJoinCode(string joinCode)
     {
         joinCodeText.SetText(joinCode);
@@ -93,5 +99,4 @@ public class StartingUI : MonoBehaviour
         yield return new WaitForSeconds(errorPanelDuration);
         errorPanel.SetActive(false);
     }
-    //to do add disconnect button
 }

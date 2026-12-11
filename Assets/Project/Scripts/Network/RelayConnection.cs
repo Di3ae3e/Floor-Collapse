@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 public class RelayConnection : NetworkBehaviour
 {
     [SerializeField] private int maxPlayer = 5;
-
     public event Action<string> GetJoinCode;
 
     private void Start()
@@ -74,6 +73,9 @@ public class RelayConnection : NetworkBehaviour
 
         NetworkManager.Singleton.StartClient();
     }
-
-    //to do disconnect 
+    public void DisconnectClient()
+    {
+        ulong localClientId = NetworkManager.Singleton.LocalClientId;
+        NetworkManager.Singleton.DisconnectClient(localClientId);
+    }
 }
