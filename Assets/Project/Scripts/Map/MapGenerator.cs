@@ -9,7 +9,6 @@ public class MapGenerator : MonoBehaviour
     [Tooltip("Map will be generate in square shape; n * n tiles")]
     [Range(5,20)]
     [SerializeField] private int n = 10;
-
     [SerializeField] private float distanceBetweenLayers = 5f;
     [SerializeField] private bool isGenerated = false;
 
@@ -20,13 +19,14 @@ public class MapGenerator : MonoBehaviour
     }
     private void Generate()
     {
+        float offset = tilePrefab.transform.lossyScale.x;
         for (int layer = 0; layer < layersCount; layer++)
         {
             for (int x = 0; x < n; x++)
             {
                 for (int z = 0; z < n; z++)
                 {
-                    Vector3 spawnPositionLocal = new Vector3(x, -layer * distanceBetweenLayers, z);
+                    Vector3 spawnPositionLocal = new Vector3(x * offset, -layer * distanceBetweenLayers, z * offset);
                     GameObject spawnedTile = Instantiate(tilePrefab, transform);
 
                     spawnedTile.transform.localPosition = spawnPositionLocal;

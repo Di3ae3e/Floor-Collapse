@@ -82,6 +82,8 @@ public class RelayConnection : NetworkBehaviour
     }
     public void DisconnectClient()
     {
+        if (IsHost && IsOwner)
+            NetworkManager.Singleton.Shutdown();
         ulong localClientId = NetworkManager.Singleton.LocalClientId;
         NetworkManager.Singleton.DisconnectClient(localClientId);
     }
