@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 public class RelayConnection : NetworkBehaviour
 {
     [SerializeField] private int maxPlayer = 5;
+    [SerializeField] private bool isLocal = false;
     public event Action<string> GetJoinCode;
 
     private void Start()
@@ -19,6 +20,8 @@ public class RelayConnection : NetworkBehaviour
     }
     public async Task Initialization()
     {
+        if (isLocal) return;
+
         try
         {
             if (UnityServices.Instance.State == ServicesInitializationState.Uninitialized)
@@ -32,6 +35,8 @@ public class RelayConnection : NetworkBehaviour
     }
     public async Task HostStart()
     {
+        if(isLocal) { NetworkManager.Singleton.StartHost(); return; }
+
         try
         {
             if (AuthenticationService.Instance.IsSignedIn == false)
@@ -55,6 +60,8 @@ public class RelayConnection : NetworkBehaviour
     }
     public async Task ClientStart(string joinCode)
     {
+        if(isLocal) { NetworkManager.Singleton.StartClient(); return; }
+
         try
         {
             if (AuthenticationService.Instance.IsSignedIn == false)

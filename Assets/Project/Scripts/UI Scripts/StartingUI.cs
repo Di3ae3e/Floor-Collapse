@@ -67,7 +67,7 @@ public class StartingUI : MonoBehaviour
         }
         catch (Exception exc)
         {
-            StartCoroutine(ShowErrorPanel(exc.ToString()));
+            StartCoroutine(ShowErrorPanel(exc.Message));
             buttonsPanel.SetActive(true);
         }
         finally
@@ -81,10 +81,11 @@ public class StartingUI : MonoBehaviour
         {
             clientStartPanel.SetActive(true);
             await connection.ClientStart(codeInputField.text);
+            buttonsPanel.SetActive(false);
         }
         catch (Exception exc)
         {
-            StartCoroutine(ShowErrorPanel(exc.ToString()));
+            StartCoroutine(ShowErrorPanel(exc.Message));
             buttonsPanel.SetActive(true);
         }
         finally
@@ -95,7 +96,7 @@ public class StartingUI : MonoBehaviour
     private IEnumerator ShowErrorPanel(string errorMessage)
     {
         errorPanel.SetActive(true);
-        errorMessageText.SetText($"Connection error: {errorMessage}");
+        errorMessageText.SetText(errorMessage);
         yield return new WaitForSeconds(errorPanelDuration);
         errorPanel.SetActive(false);
     }
