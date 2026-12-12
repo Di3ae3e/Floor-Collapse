@@ -29,7 +29,6 @@ public class StartingUI : MonoBehaviour
 
     [SerializeField] private RelayConnection connection;
 
-
     private void OnEnable()
     {
         connection.GetJoinCode += DisplayJoinCode;
