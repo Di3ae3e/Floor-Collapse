@@ -6,7 +6,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     [Header("Panel")]
-    [SerializeField] private GameObject menuPanel;
+    public GameObject menuPanel;
 
     [Header("References")]
     [SerializeField] private CameraControl cam;

@@ -117,6 +117,7 @@ namespace StarterAssets
         private const float _threshold = 0.01f;
 
         private bool _hasAnimator;
+        public bool CanMove = true;
 
         private bool IsCurrentDeviceMouse
         {
@@ -172,7 +173,8 @@ namespace StarterAssets
 
         private void Update()
         {
-            if (!IsOwner) { Debug.Log($"{gameObject.name} IS NOT OWNER"); return; }
+            if (!IsOwner) { return; }
+            if (!CanMove) return;
             _hasAnimator = TryGetComponent(out _animator);
 
             JumpAndGravity();

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEditor;
-public class MapGenerator : MonoBehaviour
+using Unity.Netcode;
+using System.Collections.Generic;
+public class MapGenerator : NetworkBehaviour
 {
     [SerializeField] private GameObject tilePrefab;
     [Range(1,10)]
@@ -10,15 +12,15 @@ public class MapGenerator : MonoBehaviour
     [Range(5,20)]
     [SerializeField] private int n = 10;
     [SerializeField] private float distanceBetweenLayers = 5f;
-    [SerializeField] private bool isGenerated = false;
+    private List<GameObject> tiles = new List<GameObject>();
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
-        if (!isGenerated)
-            Generate();
+        GenerateRpc();
     }
-    private void Generate()
+    private void GenerateRpc()
     {
+        if (!IsServer) return;
         float offset = tilePrefab.transform.lossyScale.x;
         for (int layer = 0; layer < layersCount; layer++)
         {
@@ -30,9 +32,16 @@ public class MapGenerator : MonoBehaviour
                     GameObject spawnedTile = Instantiate(tilePrefab, transform);
 
                     spawnedTile.transform.localPosition = spawnPositionLocal;
+
+                    tiles.Add(spawnedTile);
+                    
+                    //NOTE TO MYSELF: MODIFY OBJECTS POSITION/ROTATION/SCALE BEFORE NETWORK SPAWN
+                    if (spawnedTile.TryGetComponent(out NetworkObject tileNetworkObject))
+                        tileNetworkObject.Spawn();
+                    else
+                        Debug.LogWarning("Couldn't find network object on tile");
                 }
             }
         }
-        isGenerated = true;
     }
 }

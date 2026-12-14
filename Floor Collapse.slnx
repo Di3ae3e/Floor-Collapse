@@ -91,6 +91,7 @@
   <Project Path="Unity.CollabProxy.Editor.csproj" />
   <Project Path="Unity.StarterAssets.Editor.csproj" />
   <Project Path="Unity.RenderPipeline.Universal.ShaderLibrary.csproj" />
+  <Project Path="kTools.Mirrors.Editor.csproj" />
   <Project Path="Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.csproj" />
   <Project Path="KinoBloom.Runtime.csproj" />
   <Project Path="Unity.Services.Core.Registration.csproj" />
@@ -112,6 +113,7 @@
   <Project Path="Unity.Services.Core.Environments.csproj" />
   <Project Path="Unity.Collections.Editor.csproj" />
   <Project Path="Unity.Mathematics.csproj" />
+  <Project Path="kTools.Mirrors.Runtime.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Config.Runtime.csproj" />
   <Project Path="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj" />
   <Project Path="Unity.RenderPipelines.Core.ShaderLibrary.csproj" />
@@ -172,6 +174,7 @@
   <Project Path="Unity.Burst.Player.csproj" />
   <Project Path="Unity.Services.Core.Environments.Player.csproj" />
   <Project Path="Unity.Mathematics.Player.csproj" />
+  <Project Path="kTools.Mirrors.Runtime.Player.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Config.Runtime.Player.csproj" />
   <Project Path="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj" />
   <Project Path="Unity.RenderPipelines.Core.ShaderLibrary.Player.csproj" />

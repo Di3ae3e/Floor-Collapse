@@ -10,10 +10,10 @@ using System.Threading.Tasks;
 
 public class RelayConnection : NetworkBehaviour
 {
+    [Tooltip("When you change it, you also need to change platforms in game scene")]
     [SerializeField] private int maxPlayer = 5;
     [SerializeField] private bool isLocal = false;
     public event Action<string> GetJoinCode;
-
     private void Start()
     {
         _ = Initialization();
@@ -80,7 +80,8 @@ public class RelayConnection : NetworkBehaviour
 
         NetworkManager.Singleton.StartClient();
     }
-    public void DisconnectClient()
+    [Rpc(SendTo.Server)]
+    public void DisconnectClientRpc()
     {
         if (IsHost && IsOwner)
             NetworkManager.Singleton.Shutdown();
