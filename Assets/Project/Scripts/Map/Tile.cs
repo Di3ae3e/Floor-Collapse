@@ -26,6 +26,12 @@ public class Tile : NetworkBehaviour
         StartCoroutine(TileShake(0.1f));
         isTriggered = true;
     }
+    public void ResetTile()
+    {
+        StopAllCoroutines();
+        gameObject.SetActive(true);
+        transform.position = originalPosition;
+    }
     private IEnumerator CollapseRoutine()
     {
         yield return new WaitForSeconds(timeUntilCollapse);

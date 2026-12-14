@@ -6,17 +6,13 @@ using System.Collections.Generic;
 using TMPro;
 public class GameManager : NetworkBehaviour
 {
+    [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private float countDown = 3f;
     [SerializeField] private TMP_Text countDownText;
     [SerializeField] private Transform[] platforms;
     private List<ThirdPersonController> playerControllers = new List<ThirdPersonController>();
 
-    public override void OnNetworkSpawn()
-    {
-        SetUpGame();
-        StartCoroutine(CountDownRoutine());
-    }
-    private void SetUpGame()
+    public void StartGame()
     {
         var players = NetworkManager.Singleton.ConnectedClientsList;
         for (int i = 0; i < players.Count; i++)
@@ -32,6 +28,11 @@ public class GameManager : NetworkBehaviour
                 playerControllers.Add(controller);
             }
         }
+        StartCoroutine(CountDownRoutine());
+    }
+    public void ResetMap()
+    {
+
     }
     private IEnumerator CountDownRoutine()
     {

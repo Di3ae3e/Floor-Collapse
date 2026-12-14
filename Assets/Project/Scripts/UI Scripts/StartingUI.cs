@@ -32,6 +32,7 @@ public class StartingUI : NetworkBehaviour
     private float errorPanelDuration;
 
     [SerializeField] private RelayConnection connection;
+    [SerializeField] private GameManager gameManager;
 
     private void OnEnable()
     {
@@ -57,7 +58,8 @@ public class StartingUI : NetworkBehaviour
     }
     private void OnStartGameButtonClick()
     {
-        ProjectSceneManager.Instance.LoadNewScene("Game Scene");
+        //ProjectSceneManager.Instance.LoadNewScene("Game Scene");
+        gameManager.StartGame();
     }
     private void OnHostButtonClick() => _ = HostButton();
     private void OnClientButtonClick() => _ = ClientButton();

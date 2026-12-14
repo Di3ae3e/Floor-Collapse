@@ -12,9 +12,9 @@ public class MapGenerator : NetworkBehaviour
     [Range(5,20)]
     [SerializeField] private int n = 10;
     [SerializeField] private float distanceBetweenLayers = 5f;
-    private List<GameObject> tiles = new List<GameObject>();
+    private List<Tile> tiles = new List<Tile>();
 
-    public override void OnNetworkSpawn()
+    private void Start()
     {
         GenerateRpc();
     }
@@ -33,7 +33,7 @@ public class MapGenerator : NetworkBehaviour
 
                     spawnedTile.transform.localPosition = spawnPositionLocal;
 
-                    tiles.Add(spawnedTile);
+                    tiles.Add(spawnedTile.GetComponent<Tile>());
                     
                     //NOTE TO MYSELF: MODIFY OBJECTS POSITION/ROTATION/SCALE BEFORE NETWORK SPAWN
                     if (spawnedTile.TryGetComponent(out NetworkObject tileNetworkObject))
@@ -42,6 +42,13 @@ public class MapGenerator : NetworkBehaviour
                         Debug.LogWarning("Couldn't find network object on tile");
                 }
             }
+        }
+    }
+    public void ResetAllTiles()
+    {
+        foreach (var tile in tiles)
+        {
+            tile.ResetTile();
         }
     }
 }
