@@ -62,7 +62,7 @@ public class StartingUI : NetworkBehaviour
         gameManager.StartGame();
     }
     private void OnHostButtonClick() => _ = HostButton();
-    private void OnClientButtonClick() => _ = ClientButton();
+    public void OnClientButtonClick() => _ = ClientButton();
     private void OnDisconnectButtonClick()
     {
         connection.DisconnectClientRpc();

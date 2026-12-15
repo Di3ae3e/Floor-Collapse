@@ -83,7 +83,7 @@ public class RelayConnection : NetworkBehaviour
     [Rpc(SendTo.Server)]
     public void DisconnectClientRpc()
     {
-        if (IsHost && IsOwner)
+        if (IsHost && IsServer)
             NetworkManager.Singleton.Shutdown();
         ulong localClientId = NetworkManager.Singleton.LocalClientId;
         NetworkManager.Singleton.DisconnectClient(localClientId);

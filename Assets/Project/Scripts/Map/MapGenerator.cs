@@ -14,10 +14,11 @@ public class MapGenerator : NetworkBehaviour
     [SerializeField] private float distanceBetweenLayers = 5f;
     private List<Tile> tiles = new List<Tile>();
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
         GenerateRpc();
     }
+
     private void GenerateRpc()
     {
         if (!IsServer) return;
