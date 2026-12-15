@@ -48,7 +48,7 @@ public class StartingUI : NetworkBehaviour
     }
     private void Start()
     {
-        startButton.onClick.AddListener(OnStartGameButtonClick);
+        //startButton.onClick.AddListener(OnStartGameButtonClick);
         hostButton.onClick.AddListener(OnHostButtonClick);
         clientButton.onClick.AddListener(OnClientButtonClick);
         disconnectButton.onClick.AddListener(OnDisconnectButtonClick);

@@ -4726,6 +4726,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &201203530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 201203532}
+  - component: {fileID: 201203531}
+  m_Layer: 0
+  m_Name: GameUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &201203531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201203530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7120765d208664e41851d42ab064af06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUI
+  startGameButton: {fileID: 1679751165}
+  gameResultText: {fileID: 1480097317}
+  countDownText: {fileID: 1536429664}
+  deathPlane: {fileID: 963268853}
+  gameManager: {fileID: 911701583}
+--- !u!4 &201203532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201203530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.73081, y: 4.47213, z: 55.75002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &207507361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20303,7 +20352,7 @@ GameObject:
   - component: {fileID: 911701584}
   - component: {fileID: 911701583}
   m_Layer: 0
-  m_Name: game manager
+  m_Name: Game manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33060,7 +33109,7 @@ GameObject:
   - component: {fileID: 1480097318}
   - component: {fileID: 1480097317}
   m_Layer: 5
-  m_Name: Elemination Text
+  m_Name: Game Reslut Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35323,6 +35372,8 @@ MonoBehaviour:
   menuPanel: {fileID: 990200646}
   cam: {fileID: 0}
   menuInput: {fileID: -627356879901235008, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+  connectionUI: {fileID: 1720495061}
+  gameUI: {fileID: 201203531}
 --- !u!1 &1564172026
 GameObject:
   m_ObjectHideFlags: 0
@@ -39539,8 +39590,9 @@ GameObject:
   - component: {fileID: 1720495059}
   - component: {fileID: 1720495060}
   - component: {fileID: 1720495058}
+  - component: {fileID: 1720495061}
   m_Layer: 0
-  m_Name: Starting UI
+  m_Name: Connection UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39553,7 +39605,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720495057}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7671ef301d170a24281e4238f72611a5, type: 3}
   m_Name: 
@@ -39616,6 +39668,34 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &1720495061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720495057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e025079aa29f1143973ccfba43e0b55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConnectionUI
+  ShowTopMostFoldoutHeaderGroup: 1
+  buttonsPanel: {fileID: 1332210869}
+  hostStartPanel: {fileID: 599693772}
+  clientStartPanel: {fileID: 1723795410}
+  errorPanel: {fileID: 709664397}
+  startButton: {fileID: 1679751165}
+  hostButton: {fileID: 237517646}
+  clientButton: {fileID: 1933715097}
+  disconnectButton: {fileID: 1010525426}
+  codeInputField: {fileID: 1354849490}
+  joinCodeText: {fileID: 1366578585}
+  errorMessageText: {fileID: 2109570272}
+  playersCountText: {fileID: 42706729}
+  errorPanelDuration: 5
+  connection: {fileID: 626827243}
+  gameManager: {fileID: 911701583}
 --- !u!1001 &1721074249
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51350,3 +51430,4 @@ SceneRoots:
   - {fileID: 622890489}
   - {fileID: 200369972}
   - {fileID: 954744301}
+  - {fileID: 201203532}

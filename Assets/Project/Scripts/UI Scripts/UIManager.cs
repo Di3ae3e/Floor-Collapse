@@ -13,6 +13,10 @@ public class UIManager : MonoBehaviour
 
     [Header("Input Reference")]
     [SerializeField] private InputActionReference menuInput;
+
+    [Header("UI Sub-systems")]
+    public ConnectionUI connectionUI;
+    public GameUI gameUI;
     private GameObject _activePanel;
 
     private void Awake()

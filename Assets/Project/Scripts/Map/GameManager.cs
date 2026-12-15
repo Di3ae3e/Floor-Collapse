@@ -25,8 +25,8 @@ public class GameManager : NetworkBehaviour
     [SerializeField] private Transform[] platforms;
     private List<ThirdPersonController> playerControllers = new List<ThirdPersonController>();
     private List<ulong> activeClientsIds;
-    public NetworkVariable<int> activePlayers;
-    public NetworkVariable<int> networkCountDown;
+    [HideInInspector] public NetworkVariable<int> activePlayers;
+    [HideInInspector] public NetworkVariable<int> networkCountDown;
     private void OnEnable()
     {
         deathPlane.OnPlayerEleminated += PlayerEleminated;
@@ -75,6 +75,7 @@ public class GameManager : NetworkBehaviour
         if (activePlayers.Value > 0)
             activePlayers.Value--;
         player.transform.position = lobbySpawnPoint.position;
+        NotifyEleminatedPlayerRpc(RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp));
         //StartCoroutine(ShowEleminationTextRoutine());
         if (activePlayers.Value == 1)
         {
@@ -86,9 +87,10 @@ public class GameManager : NetworkBehaviour
 
         }
     }
-    private void SendToClientRpc()
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void NotifyEleminatedPlayerRpc(RpcParams rpcParams)
     {
-
+        UIManager.Instance.gameUI.ShowEleminationTextRoutine();
     }
     public void ResetMap()
     {

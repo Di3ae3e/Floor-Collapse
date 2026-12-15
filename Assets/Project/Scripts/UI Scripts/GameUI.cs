@@ -2,12 +2,15 @@ using System.Collections;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
 {
+    [SerializeField] private Button startGameButton;
     [SerializeField] private TMP_Text gameResultText;
     [SerializeField] private TMP_Text countDownText;
     [SerializeField] private DeathPlane deathPlane;
+    [SerializeField] private GameManager gameManager;
 
     private void OnEnable()
     {
@@ -18,6 +21,15 @@ public class GameUI : MonoBehaviour
     private void OnDisable()
     {
         GameManager.Instance.networkCountDown.OnValueChanged -= UpdateCountDownText;
+    }
+    private void Awake()
+    {
+        startGameButton.onClick.AddListener(OnStartGameButtonClick);
+    }
+    private void OnStartGameButtonClick()
+    {
+        //ProjectSceneManager.Instance.LoadNewScene("Game Scene");
+        gameManager.StartGame();
     }
     private void UpdateCountDownText(int oldValue, int newValue)
     {
@@ -36,7 +48,7 @@ public class GameUI : MonoBehaviour
         yield return new WaitForSeconds(1);
         countDownText.SetText("");
     }
-    private IEnumerator ShowEleminationTextRoutine()
+    public IEnumerator ShowEleminationTextRoutine()
     {
         gameResultText?.gameObject.SetActive(true);
         gameResultText?.SetText("=== YOU LOSE ===");
