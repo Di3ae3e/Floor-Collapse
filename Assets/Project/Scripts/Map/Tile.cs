@@ -26,11 +26,12 @@ public class Tile : NetworkBehaviour
         StartCoroutine(TileShake(0.1f));
         isTriggered = true;
     }
-    public void ResetTile()
+    [Rpc(SendTo.Everyone)]
+    public void ResetTileRpc()
     {
         StopAllCoroutines();
         gameObject.SetActive(true);
-        transform.position = originalPosition;
+        isTriggered = false;
     }
     private IEnumerator CollapseRoutine()
     {

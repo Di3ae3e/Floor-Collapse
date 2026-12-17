@@ -49,7 +49,7 @@ public class MapGenerator : NetworkBehaviour
     {
         foreach (var tile in tiles)
         {
-            tile.ResetTile();
+            tile.ResetTileRpc();
         }
     }
 }

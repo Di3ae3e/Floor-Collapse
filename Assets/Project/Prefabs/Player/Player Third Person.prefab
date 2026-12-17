@@ -21,7 +21,7 @@ GameObject:
   - component: {fileID: -126764281304341081}
   - component: {fileID: 4954887777025221233}
   m_Layer: 7
-  m_Name: Player TPC
+  m_Name: Player Third Person
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3128272619
+  GlobalObjectIdHash: 3803899326
   InScenePlacedSourceGlobalObjectIdHash: 3803899326
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -136,7 +136,11 @@ MonoBehaviour:
   LockCameraPosition: 0
   RotateWithCamera: 0
   _mainCamera: {fileID: 2018597692679872518}
-  CanMove: 1
+  CanMove:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
 --- !u!114 &1966118829266251121
 MonoBehaviour:
   m_ObjectHideFlags: 0

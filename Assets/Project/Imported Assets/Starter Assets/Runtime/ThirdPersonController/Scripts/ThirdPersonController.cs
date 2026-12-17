@@ -117,7 +117,7 @@ namespace StarterAssets
         private const float _threshold = 0.01f;
 
         private bool _hasAnimator;
-        public bool CanMove = true;
+        public NetworkVariable<bool> CanMove = new NetworkVariable<bool>(true);
 
         private bool IsCurrentDeviceMouse
         {
@@ -174,7 +174,7 @@ namespace StarterAssets
         private void Update()
         {
             if (!IsOwner) { return; }
-            if (!CanMove) return;
+            if (CanMove.Value == false) return;
             _hasAnimator = TryGetComponent(out _animator);
 
             JumpAndGravity();

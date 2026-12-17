@@ -1,9 +1,9 @@
 using StarterAssets;
 using System.Collections;
-using Unity.Netcode;
-using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Netcode;
+using UnityEngine;
 public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -17,10 +17,7 @@ public class GameManager : NetworkBehaviour
 
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private DeathPlane deathPlane;
-    //[SerializeField] private 
     [SerializeField] private int countDown = 3;
-    [SerializeField] private TMP_Text countDownText;
-    [SerializeField] private TMP_Text eleminatedText;
     [SerializeField] private Transform lobbySpawnPoint;
     [SerializeField] private Transform[] platforms;
     private List<ThirdPersonController> playerControllers = new List<ThirdPersonController>();
@@ -49,6 +46,8 @@ public class GameManager : NetworkBehaviour
         var players = NetworkManager.Singleton.ConnectedClientsList;
         activeClientsIds = new List<ulong>(NetworkManager.Singleton.ConnectedClientsIds);
 
+        foreach (var p in activeClientsIds)
+            Debug.Log(p.ToString());
 
         for (int i = 0; i < players.Count; i++)
         {
@@ -58,7 +57,7 @@ public class GameManager : NetworkBehaviour
             var player = players[i].PlayerObject;
             if (player.TryGetComponent(out ThirdPersonController controller))
             {
-                controller.CanMove = false;
+                controller.CanMove.Value = false;
                 playerControllers.Add(controller);
             }
             if (player.TryGetComponent(out PlayerTeleport playerTeleport))
@@ -72,17 +71,26 @@ public class GameManager : NetworkBehaviour
     private void PlayerEleminated(NetworkObject player)
     {
         if (!IsServer) return;
+        if (activeClientsIds == null) return;                         
+        if (!activeClientsIds.Remove(player.OwnerClientId)) return;
+
         if (activeClientsIds.Count > 0)
             activeClientsIds.Remove(player.OwnerClientId);
-        //if (activePlayers.Value > 0)
-        //    activePlayers.Value--;
-        //player.transform.position = lobbySpawnPoint.position;
+
+        Debug.Log($"Eleminated Player ID: {player.OwnerClientId}");
+        foreach (var p in activeClientsIds)
+            Debug.Log(p.ToString());
+
         if (player.TryGetComponent(out PlayerTeleport playerTeleport))
         {
             playerTeleport.TeleportPlayerToRpc(lobbySpawnPoint.position);
         }
+        else
+        {
+            Debug.LogWarning($"Couldn't teleport {player}; he doesn't have a PlayerTeleport script");
+        }
         NotifyEleminatedPlayerRpc(RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp));
-        //StartCoroutine(ShowEleminationTextRoutine());
+
         if (activeClientsIds.Count == 1)
         {
             State = GameState.End;
@@ -99,16 +107,25 @@ public class GameManager : NetworkBehaviour
     [Rpc(SendTo.SpecifiedInParams)]
     private void NotifyEleminatedPlayerRpc(RpcParams rpcParams)
     {
-        UIManager.Instance.gameUI.ShowEleminationTextRoutine();
+        UIManager.Instance.gameUI.ShowEleminationText();
     }
     [Rpc(SendTo.SpecifiedInParams)]
     private void NotifyWinnerPlayerRpc(RpcParams rpcParams)
     {
-        UIManager.Instance.gameUI.ShowWinTextRoutine();
+        UIManager.Instance.gameUI.ShowWinText();
 
     }
-    public void ResetMap()
+    [ContextMenu("ResetMap")]
+    [Rpc(SendTo.Everyone)]
+    public void ResetMapRpc()
     {
+        foreach (var platform in platforms)
+        {
+            if (platform.TryGetComponent(out Tile tile))
+            {
+                tile.ResetTileRpc();
+            }
+        }
         mapGenerator.ResetAllTiles();
     }
     private IEnumerator CountDownRoutine()
@@ -116,15 +133,13 @@ public class GameManager : NetworkBehaviour
         networkCountDown.Value = countDown;
         for (int i = countDown; i > 0; i--)
         {
-            //countDownText?.SetText(i.ToString());
-            Debug.Log($"count down: {i}");
             networkCountDown.Value = i;
             yield return new WaitForSeconds(1);
         }
 
         foreach (var controller in playerControllers)
         {
-            controller.CanMove = true;
+            controller.CanMove.Value = true;
         }
 
         foreach (var p in platforms)
@@ -132,33 +147,20 @@ public class GameManager : NetworkBehaviour
             if (p.TryGetComponent(out Tile tile))
                 tile.TileCollapseRpc();
         }
-
-        //countDownText?.SetText("GO!");
-
-        //yield return new WaitForSeconds(1);
-        //countDownText?.gameObject.SetActive(false);
     }
-    //private IEnumerator ShowEleminationTextRoutine()
-    //{
-    //    eleminatedText?.gameObject.SetActive(true);
-    //    eleminatedText?.SetText("=== YOU LOSE ===");
-    //    yield return new WaitForSeconds(3);
-    //    eleminatedText?.gameObject.SetActive(false);
-    //}
+
     private IEnumerator GameEndRoutine(NetworkObject? winnerPlayer)
     {
-        //eleminatedText?.gameObject.SetActive(true);
-        //eleminatedText?.SetText("=== YOU WIN ===");
+
         NotifyWinnerPlayerRpc(RpcTarget.Single(winnerPlayer.OwnerClientId, RpcTargetUse.Temp));
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(3);
         if (winnerPlayer != null)
         {
             if (winnerPlayer.TryGetComponent(out PlayerTeleport teleport))
                 teleport.TeleportPlayerToRpc(lobbySpawnPoint.position);
         }
-        //eleminatedText?.gameObject.SetActive(false);
         State = GameState.WaitingForGame;
-        ResetMap();
+        ResetMapRpc();
     }
 
 }

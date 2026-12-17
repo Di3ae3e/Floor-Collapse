@@ -14,12 +14,8 @@ public class GameUI : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log(GameManager.Instance == null);
-        Debug.Log(GameManager.Instance?.networkCountDown == null);
-        //GameManager.Instance.networkCountDown.OnValueChanged += UpdateCountDownText;
         StartCoroutine(WaitForGameManager());
         deathPlane.OnPlayerEleminated += OnPlayerEleminated;
-        //GameManager.Instance
     }
     private void OnDisable()
     {
@@ -33,7 +29,6 @@ public class GameUI : MonoBehaviour
     }
     private void OnStartGameButtonClick()
     {
-        //ProjectSceneManager.Instance.LoadNewScene("Game Scene");
         gameManager.StartGame();
     }
     private void UpdateCountDownText(int oldValue, int newValue)
@@ -41,26 +36,28 @@ public class GameUI : MonoBehaviour
         countDownText.SetText(newValue.ToString());
         if (newValue == 1)
             StartCoroutine(CountDownEndRoutine());
-
     }
     private void OnPlayerEleminated(NetworkObject obj)
     {
-        StartCoroutine(ShowEleminationTextRoutine());
+        ShowEleminationText();
     }
+    public void ShowEleminationText() => StartCoroutine(EleminationTextRoutine());
+    public void ShowWinText() => StartCoroutine(WinTextRoutine());
     private IEnumerator CountDownEndRoutine()
     {
         yield return new WaitForSeconds(1);
         countDownText.SetText("GO!");
+        yield return new WaitForSeconds(1);
         countDownText.SetText("");
     }
-    public IEnumerator ShowEleminationTextRoutine()
+    public IEnumerator EleminationTextRoutine()
     {
         gameResultText?.gameObject.SetActive(true);
         gameResultText?.SetText("=== YOU LOSE ===");
         yield return new WaitForSeconds(3);
         gameResultText?.gameObject.SetActive(false);
     }
-    public IEnumerator ShowWinTextRoutine()
+    public IEnumerator WinTextRoutine()
     {
         gameResultText?.gameObject.SetActive(true);
         gameResultText?.SetText("=== WIN ===");
@@ -71,7 +68,5 @@ public class GameUI : MonoBehaviour
     {
         yield return new WaitUntil(() => GameManager.Instance != null);
         GameManager.Instance.networkCountDown.OnValueChanged += UpdateCountDownText;
-
-        Debug.Log(GameManager.Instance != null ? "GameManger != null" : "GameManager == null");
     }
 }
