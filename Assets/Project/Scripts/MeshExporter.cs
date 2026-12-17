@@ -1,15 +1,14 @@
 using UnityEditor;
 using UnityEngine;
 
-[ExecuteAlways]
-public class MeshExporter : MonoBehaviour
+public class MeshExporter
 {
     private void Start()
     {
-        CreateMesh(gameObject.GetComponent<MeshFilter>().sharedMesh);
+        //CreateMesh(gameObject.GetComponent<MeshFilter>().sharedMesh);
     }
     private void CreateMesh(Mesh mesh)
     {
-        AssetDatabase.CreateAsset(mesh, "Assets/InvertedSphere.asset");
+        //AssetDatabase.CreateAsset(mesh, "Assets/InvertedSphere.asset");
     }
 }
