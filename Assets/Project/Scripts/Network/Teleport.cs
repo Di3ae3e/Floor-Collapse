@@ -9,16 +9,18 @@ public class Teleport : NetworkBehaviour
     }
     public override void OnNetworkDespawn()
     {
-        NetworkManager.Singleton.OnConnectionEvent -= TeleportPlayer;   
+        NetworkManager.Singleton.OnConnectionEvent -= TeleportPlayer;
     }
     private void TeleportPlayer(NetworkManager manager, ConnectionEventData data)
     {
-        if (data.EventType == ConnectionEvent.ClientConnected)
+        if (data.EventType != ConnectionEvent.ClientConnected) return;
+
+        if (manager.ConnectedClients.TryGetValue(data.ClientId, out NetworkClient connectedPlayer))
         {
-            if (manager.ConnectedClients.TryGetValue(data.ClientId, out NetworkClient connectedPlayer))
+            Vector3 pos = GameObject.FindWithTag("SpawnPoint").transform.position;
+            if (connectedPlayer.PlayerObject.TryGetComponent(out PlayerTeleport teleport))
             {
-                Vector3 pos = GameObject.FindWithTag("SpawnPoint").transform.position;
-                connectedPlayer.PlayerObject.transform.position = pos;
+                teleport.TeleportPlayerToRpc(pos);
             }
         }
     }
