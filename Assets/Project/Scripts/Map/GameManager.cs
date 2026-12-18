@@ -102,6 +102,7 @@ public class GameManager : NetworkBehaviour
         else if (activePlayers.Value == 0)
         {
             //in case if all players were out 
+            //not gonna do something here
         }
     }
     [Rpc(SendTo.SpecifiedInParams)]
